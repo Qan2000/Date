@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Nunito:wght@400;500;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffe6f0 0%, #ffd6e7 25%, #e8d5ff 50%, #fff0d6 75%, #ffe6f0 100%);
+      background-size: 300% 300%;
+      animation: gradientMove 12s ease infinite;
+      font-family: 'Nunito', sans-serif;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .floating {
+      position: fixed;
+      font-size: 18px;
+      animation: floatUp 7s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.75;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0.5) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.6; }
+      100% {
+        transform: translateY(-15vh) scale(1.2) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(12px);
+      max-width: 420px;
+      width: 100%;
+      border-radius: 28px;
+      padding: 36px 30px 40px;
+      box-shadow: 
+        0 20px 50px rgba(255, 105, 180, 0.25),
+        0 0 0 1px rgba(255, 182, 193, 0.3);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 18px;
+      border: 4px solid #ffb6c1;
+      box-shadow: 0 8px 20px rgba(233, 30, 99, 0.2);
+      display: block;
+    }
+
+    .photo-placeholder {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffcce0, #e8d5ff);
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      border: 4px solid #ffb6c1;
+      box-shadow: 0 8px 20px rgba(233, 30, 99, 0.2);
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 36px;
+      background: linear-gradient(135deg, #e91e63, #9c27b0, #ff6f91);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      color: #c2185b;
+      font-size: 15px;
+      margin-bottom: 22px;
+      opacity: 0.9;
+    }
+
+    .message {
+      color: #555;
+      font-size: 16.5px;
+      line-height: 1.7;
+      margin-bottom: 26px;
+      min-height: 110px;
+    }
+
+    .highlight {
+      background: linear-gradient(135deg, #e91e63, #ff6f91);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ff6f91, #e91e63, #9c27b0);
+      background-size: 200% 200%;
+      color: white;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: 0 10px 25px rgba(233, 30, 99, 0.35);
+      animation: btnGlow 3s ease infinite;
+    }
+
+    @keyframes btnGlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 30px rgba(233, 30, 99, 0.45);
+    }
+
+    .success {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      background: linear-gradient(135deg, #fff0f5, #f3e5f5);
+      border-radius: 18px;
+      color: #ad1457;
+      font-size: 15.5px;
+      line-height: 1.7;
+      animation: fadeIn 0.5s ease;
+      border: 1px solid rgba(233, 30, 99, 0.15);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hearts {
+      margin-top: 20px;
+      font-size: 18px;
+      letter-spacing: 8px;
+      opacity: 0.7;
+    }
+
+    .music-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff6f91, #9c27b0);
+      color: white;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(156, 39, 176, 0.4);
+      z-index: 100;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .music-btn.playing {
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(156, 39, 176, 0.5); }
+      70% { box-shadow: 0 0 0 14px rgba(156, 39, 176, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(156, 39, 176, 0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    
+    <img src="photo.jpg" class="photo" alt="Ảnh của chúng mình">
+
+    <h1>Bx ơi...</h1>
+    <p class="subtitle">Anh có một lời mời nhỏ ✨</p>
+
+    <div class="message" id="message"></div>
+
+    <button class="btn" id="mainBtn" onclick="showSuccess()" style="display: none;">
+      Đồng ý nhé 💕
+    </button>
+
+    <div class="success" id="success">
+      Cảm ơn em đã đồng ý 🌸<br><br>
+      Địa điểm thì để <strong>em chọn</strong> nhé.<br>
+    </div>
+
+    <div class="hearts">💗 💜 💖</div>
+  </div>
+
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Bật/Tắt nhạc">♪</button>
+
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Typewriter
+    const fullText = `Thứ Sáu này,\nanh muốn được dành thời gian bên em.\n\nĐi đâu thì để em chọn nhé,\nanh chỉ cần được ngồi cạnh em thôi.`;
+    const messageEl = document.getElementById('message');
+    let i = 0;
+
+    function typeWriter() {
+      if (i < fullText.length) {
+        if (fullText.charAt(i) === '\n') {
+          messageEl.innerHTML += '<br>';
+        } else {
+          messageEl.innerHTML += fullText.charAt(i);
+        }
+        i++;
+        setTimeout(typeWriter, 38);
+      } else {
+        document.getElementById('mainBtn').style.display = 'inline-block';
+      }
+    }
+
+    setTimeout(typeWriter, 600);
+
+    function showSuccess() {
+      document.getElementById('mainBtn').style.display = 'none';
+      document.getElementById('success').style.display = 'block';
+    }
+
+    // Floating icons
+    const icons = ['♥', '💗', '💜', '💖', '🌸', '✨', '✿', '🌷'];
+    const colors = ['#ff6b9d', '#c44569', '#9b59b6', '#e84393', '#fd79a8', '#a29bfe'];
+
+    function createFloating() {
+      const el = document.createElement('div');
+      el.classList.add('floating');
+      el.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.color = colors[Math.floor(Math.random() * colors.length)];
+      el.style.fontSize = (Math.random() * 16 + 14) + 'px';
+      el.style.animationDuration = (Math.random() * 4 + 5) + 's';
+      el.style.animationDelay = Math.random() * 2 + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 10000);
+    }
+
+    setInterval(createFloating, 450);
+    for (let i = 0; i < 10; i++) {
+      setTimeout(createFloating, i * 250);
+    }
+
+    // Nhạc
+    const music = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    let isPlaying = false;
+    music.volume = 0.35;
+
+    function tryAutoPlay() {
+      music.play().then(() => {
+        isPlaying = true;
+        musicBtn.classList.add('playing');
+        musicBtn.innerHTML = '❚❚';
+      }).catch(() => {
+        document.body.addEventListener('click', startMusicOnFirstClick, { once: true });
+        document.body.addEventListener('touchstart', startMusicOnFirstClick, { once: true });
+      });
+    }
+
+    function startMusicOnFirstClick() {
+      music.play().then(() => {
+        isPlaying = true;
+        musicBtn.classList.add('playing');
+        musicBtn.innerHTML = '❚❚';
+      }).catch(() => {});
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        musicBtn.classList.remove('playing');
+        musicBtn.innerHTML = '♪';
+      } else {
+        music.play().then(() => {
+          musicBtn.classList.add('playing');
+          musicBtn.innerHTML = '❚❚';
+        }).catch(() => {
+          alert('Hãy đặt file music.mp3 cùng thư mục với trang web nhé!');
+        });
+      }
+      isPlaying = !isPlaying;
+    }
+
+    window.addEventListener('load', tryAutoPlay);
+  </script>
+</body>
+</html>
